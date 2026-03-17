@@ -1,0 +1,60 @@
+@model StudentManagement.Models.Student
+@{
+    ViewData["Title"] = "Detajet e Studentit";
+}
+
+<div class="d-flex align-items-center gap-2 mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="mb-0">Detajet e Studentit</h4>
+</div>
+
+<div class="card" style="max-width:480px;">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                 style="width:52px;height:52px;font-size:18px;font-weight:600;color:#0d6efd;flex-shrink:0;">
+                @Model.FirstName[0]@Model.LastName[0]
+            </div>
+            <div>
+                <h5 class="mb-0">@Model.FirstName @Model.LastName</h5>
+                <span class="text-muted small">@Model.Email</span>
+            </div>
+        </div>
+
+        <hr />
+
+        <table class="table table-borderless table-sm mb-0">
+            <tr>
+                <td class="text-muted ps-0" style="width:120px;">ID</td>
+                <td>#@Model.Id</td>
+            </tr>
+            <tr>
+                <td class="text-muted ps-0">Emri</td>
+                <td>@Model.FirstName</td>
+            </tr>
+            <tr>
+                <td class="text-muted ps-0">Mbiemri</td>
+                <td>@Model.LastName</td>
+            </tr>
+            <tr>
+                <td class="text-muted ps-0">Mosha</td>
+                <td>@Model.Age vjeç</td>
+            </tr>
+            <tr>
+                <td class="text-muted ps-0">Email</td>
+                <td>@Model.Email</td>
+            </tr>
+        </table>
+
+        <div class="d-flex gap-2 mt-4">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">
+                <i class="bi bi-pencil me-1"></i>Modifiko
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-trash me-1"></i>Fshi
+            </a>
+        </div>
+    </div>
+</div>

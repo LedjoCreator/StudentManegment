@@ -1,0 +1,38 @@
+@model StudentManagement.Models.Student
+@{
+    ViewData["Title"] = "Fshi Student";
+}
+
+<div class="d-flex align-items-center gap-2 mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="mb-0">Konfirmo Fshirjen</h4>
+</div>
+
+<div class="card border-danger" style="max-width:460px;">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="bg-danger bg-opacity-10 rounded-3 p-3 flex-shrink-0">
+                <i class="bi bi-exclamation-triangle-fill text-danger fs-4"></i>
+            </div>
+            <div>
+                <div class="fw-500">Je duke fshirë studentin:</div>
+                <div class="fs-5 fw-bold">@Model.FirstName @Model.LastName</div>
+                <div class="text-muted small">@Model.Email · @Model.Age vjeç</div>
+            </div>
+        </div>
+
+        <p class="text-muted small mb-4">Ky veprim nuk mund të kthehet mbrapsht. Jeni të sigurt?</p>
+
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i>Po, Fshi
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Anulo</a>
+            </div>
+        </form>
+    </div>
+</div>

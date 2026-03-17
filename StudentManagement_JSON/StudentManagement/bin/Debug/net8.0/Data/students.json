@@ -1,0 +1,30 @@
+[
+  {
+    "Id": 1,
+    "FirstName": "Ana",
+    "LastName": "Hoxha",
+    "Age": 20,
+    "Email": "anahoxha@gmail.com"
+  },
+  {
+    "Id": 2,
+    "FirstName": "Aleks",
+    "LastName": "Haxhi",
+    "Age": 18,
+    "Email": "alekshaxhi@gmail.com"
+  },
+  {
+    "Id": 3,
+    "FirstName": "Brajan",
+    "LastName": "Muca",
+    "Age": 18,
+    "Email": "brajanmuca@gmail.com"
+  },
+  {
+    "Id": 4,
+    "FirstName": "Enio",
+    "LastName": "Zerellari",
+    "Age": 18,
+    "Email": "eniozerellari@gmail.com"
+  }
+]

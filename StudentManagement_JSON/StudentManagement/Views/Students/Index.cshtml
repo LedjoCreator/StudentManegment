@@ -1,0 +1,68 @@
+@model List<StudentManagement.Models.Student>
+@{
+    ViewData["Title"] = "Lista e Studentëve";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0">Studentët</h4>
+        <small class="text-muted">@Model.Count student të regjistruar</small>
+    </div>
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="bi bi-person-plus me-1"></i>Shto Student
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-people fs-1 d-block mb-3 opacity-25"></i>
+                <p>Nuk ka studentë ende.</p>
+                <a asp-action="Create" class="btn btn-primary btn-sm">Shto studentin e parë</a>
+            </div>
+        }
+        else
+        {
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Emri</th>
+                        <th>Mbiemri</th>
+                        <th>Mosha</th>
+                        <th>Email</th>
+                        <th class="text-end">Veprime</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td class="text-muted small">@s.Id</td>
+                            <td>@s.FirstName</td>
+                            <td>@s.LastName</td>
+                            <td>@s.Age vjeç</td>
+                            <td class="text-muted">@s.Email</td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@s.Id"
+                                   class="btn btn-sm btn-outline-secondary me-1" title="Detajet">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@s.Id"
+                                   class="btn btn-sm btn-outline-primary me-1" title="Modifiko">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@s.Id"
+                                   class="btn btn-sm btn-outline-danger" title="Fshi">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

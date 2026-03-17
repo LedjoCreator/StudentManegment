@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Gabim";
+}
+<div class="text-center py-5">
+    <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size:48px;"></i>
+    <h2 class="mt-3">Ndodhi një gabim</h2>
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-muted small">Request ID: <code>@Model.RequestId</code></p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Kthehu në Kryefaqe</a>
+</div>
